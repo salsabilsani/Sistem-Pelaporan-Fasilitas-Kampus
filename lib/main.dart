@@ -13,6 +13,9 @@ import 'screens/profile/profile_screen.dart';
 import 'screens/register/register_screen.dart';
 import 'utils/app_theme.dart';
 
+import 'screens/reporting/reporting_screen.dart';
+import 'screens/history/history_screen.dart';
+import 'screens/admin/admin_dashboard_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -151,9 +154,9 @@ class LoginPage extends StatelessWidget {
             return 'Terjadi kesalahan. Silakan coba kembali.';
           }
         },
+        
         onSignedIn: () async {
           final user = _authService.currentUser;
-
           if (user == null) return;
 
           Map<String, dynamic>? profil;
@@ -166,11 +169,42 @@ class LoginPage extends StatelessWidget {
 
           if (!context.mounted) return;
 
+          final role = profil?['role'] ?? 'mahasiswa';
+
+          // Dashboard Admin
+          if (role == 'admin') {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute<void>(
+                builder: (_) => const AdminDashboardScreen(),
+              ),
+            );
+            return;
+          }
+
+          // Dashboard Mahasiswa
           Navigator.of(context).pushReplacement(
             MaterialPageRoute<void>(
-              builder: (_) => DashboardScreen(
+              builder: (dashboardContext) => DashboardScreen(
                 nama: profil?['nama'] ?? user.displayName ?? 'Mahasiswa',
                 email: profil?['email'] ?? user.email ?? '',
+                onBuatLaporan: () {
+                  Navigator.of(dashboardContext).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ReportingScreen(
+                        uid: user.uid,
+                        nama: profil?['nama'] ?? user.displayName ?? 'Mahasiswa',
+                        email: profil?['email'] ?? user.email ?? '',
+                      ),
+                    ),
+                  );
+                },
+                onRiwayat: () {
+                  Navigator.of(dashboardContext).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => HistoryScreen(uid: user.uid),
+                    ),
+                  );
+                },
                 onLogout: () async {
                   await _authService.logout();
 
@@ -187,6 +221,7 @@ class LoginPage extends StatelessWidget {
             ),
           );
         },
+
         onRegister: () {
           Navigator.of(context).push(
             MaterialPageRoute<void>(
