@@ -45,6 +45,14 @@ class FirestoreService {
         .snapshots();
   }
 
+  // Mengambil laporan milik pengguna tertentu
+  Stream<QuerySnapshot<Map<String, dynamic>>> getLaporanPengguna(String uid) {
+    return _db
+        .collection('reports')
+        .where('uid', isEqualTo: uid)
+        .snapshots();
+  }
+
   // Memperbarui status laporan
   Future<void> updateStatus(
     String reportId,

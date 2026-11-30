@@ -185,6 +185,7 @@ class LoginPage extends StatelessWidget {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute<void>(
               builder: (dashboardContext) => DashboardScreen(
+                uid: user.uid,
                 nama: profil?['nama'] ?? user.displayName ?? 'Mahasiswa',
                 email: profil?['email'] ?? user.email ?? '',
                 onBuatLaporan: () {
@@ -205,17 +206,35 @@ class LoginPage extends StatelessWidget {
                     ),
                   );
                 },
+                onProfil: () {
+                  Navigator.of(dashboardContext).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ProfileScreen(
+                        name: profil?['nama'] ?? user.displayName ?? 'Mahasiswa',
+                        email: profil?['email'] ?? user.email ?? '',
+                        roleLabel: 'Mahasiswa',
+                        onSignOut: () => _authService.logout(),
+                        onSignedOut: () {
+                          Navigator.of(dashboardContext).pushAndRemoveUntil(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const AppEntry(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
                 onLogout: () async {
-                  await _authService.logout();
-
-                  if (!context.mounted) return;
-
-                  Navigator.of(context).pushAndRemoveUntil(
+                  Navigator.of(dashboardContext).pushAndRemoveUntil(
                     MaterialPageRoute<void>(
                       builder: (_) => const AppEntry(),
                     ),
                     (route) => false,
                   );
+
+                  await _authService.logout();
                 },
               ),
             ),
