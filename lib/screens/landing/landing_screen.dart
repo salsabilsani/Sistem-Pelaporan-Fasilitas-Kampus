@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 class LandingScreen extends StatefulWidget {
   final VoidCallback onLogin;
+  final VoidCallback onAdminLogin;
 
   const LandingScreen({
     super.key,
     required this.onLogin,
+    required this.onAdminLogin,
   });
 
   @override
@@ -127,7 +129,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   const SizedBox(width: 40),
                 ],
                 OutlinedButton(
-                  onPressed: widget.onLogin,
+                  onPressed: widget.onAdminLogin,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: _primary,
                     minimumSize: const Size(84, 44),
@@ -144,7 +146,7 @@ class _LandingScreenState extends State<LandingScreen> {
                     ),
                   ),
                   child: const Text(
-                    'Masuk',
+                    'Masuk Admin',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                     ),
