@@ -349,6 +349,7 @@ class DetailReportScreen extends StatelessWidget {
                         color: const Color(0xFFEDE5F3),
                       ),
                     ),
+                    
                     child: Text(
                       data['deskripsi'] ?? '-',
                       style: const TextStyle(
@@ -359,6 +360,37 @@ class DetailReportScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
+                // Tanggapan admin
+                _kartu(
+                  judul: 'Tanggapan Admin',
+                  ikon: Icons.message_outlined,
+                  isi: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: latar,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: const Color(0xFFEDE5F3),
+                      ),
+                    ),
+                    child: Text(
+                      (data['catatanAdmin'] ?? '')
+                              .toString()
+                              .trim()
+                              .isEmpty
+                          ? 'Belum ada tanggapan dari admin.'
+                          : data['catatanAdmin'].toString(),
+                      style: const TextStyle(
+                        color: teks,
+                        fontSize: 14,
+                        height: 1.8,
+                      ),
+                    ),
+                  ),
+                ),
+
               ],
             ),
           ),

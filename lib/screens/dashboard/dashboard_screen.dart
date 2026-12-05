@@ -222,6 +222,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         data['keterangan']?.toString() ??
         data['detail']?.toString() ??
         'Tidak ada deskripsi laporan.';
+    final catatanAdmin =
+        data['catatanAdmin']?.toString().trim() ?? '';
 
     showModalBottomSheet<void>(
       context: context,
@@ -351,6 +353,55 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         fontSize: 13,
                         height: 1.6,
                       ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Tanggapan Admin
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: _border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(
+                              Icons.message_outlined,
+                              color: _purple,
+                              size: 21,
+                            ),
+                            SizedBox(width: 9),
+                            Text(
+                              'Tanggapan Admin',
+                              style: TextStyle(
+                                color: _primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          catatanAdmin.isNotEmpty
+                              ? catatanAdmin
+                              : 'Belum ada tanggapan dari admin.',
+                          style: TextStyle(
+                            color: catatanAdmin.isNotEmpty
+                                ? _muted
+                                : Colors.grey,
+                            fontSize: 13,
+                            height: 1.6,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 20),
