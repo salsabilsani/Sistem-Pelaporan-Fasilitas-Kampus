@@ -57,29 +57,6 @@ class HistoryScreen extends StatelessWidget {
         '${t.minute.toString().padLeft(2, '0')}';
   }
 
-  void _detail(BuildContext context, Map<String, dynamic> d) {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: Text(d['judul'] ?? 'Detail Laporan'),
-        content: SingleChildScrollView(
-          child: Text(
-            'Kategori: ${d['kategori'] ?? '-'}\n\n'
-            'Lokasi: ${d['lokasi'] ?? '-'}\n\n'
-            'Status: ${d['status'] ?? 'Menunggu'}\n\n'
-            'Tanggal: ${_tanggal(d['createdAt'])}\n\n'
-            'Deskripsi:\n${d['deskripsi'] ?? '-'}',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Tutup'),
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +141,7 @@ class HistoryScreen extends StatelessWidget {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: warna.withOpacity(0.12),
+                              color: warna.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(

@@ -111,7 +111,7 @@ class DetailReportScreen extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: unguTua.withOpacity(0.045),
+            color: unguTua.withValues(alpha: 0.045),
             blurRadius: 18,
             offset: const Offset(0, 5),
           ),
@@ -204,7 +204,7 @@ class DetailReportScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: ungu.withOpacity(0.18),
+                        color: ungu.withValues(alpha: 0.18),
                         blurRadius: 22,
                         offset: const Offset(0, 8),
                       ),
@@ -219,7 +219,7 @@ class DetailReportScreen extends StatelessWidget {
                             width: 42,
                             height: 42,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.14),
+                              color: Colors.white.withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(13),
                             ),
                             child: const Icon(
@@ -257,10 +257,10 @@ class DetailReportScreen extends StatelessWidget {
                           vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
+                          color: Colors.white.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(30),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                           ),
                         ),
                         child: Row(
