@@ -63,6 +63,17 @@ class FirestoreService {
     });
   }
 
+  // Menyimpan atau memperbarui catatan admin
+  Future<void> updateCatatanAdmin(
+    String reportId,
+    String catatan,
+  ) async {
+    await _db.collection('reports').doc(reportId).update({
+      'catatanAdmin': catatan,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+  
   // Menghapus laporan
   Future<void> hapusLaporan(String reportId) async {
     await _db.collection('reports').doc(reportId).delete();
