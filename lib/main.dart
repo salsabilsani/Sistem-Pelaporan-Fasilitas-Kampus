@@ -1,3 +1,4 @@
+import 'screens/login/admin_login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -61,6 +62,14 @@ class _AppEntryState extends State<AppEntry> {
     );
   }
 
+void _openAdminLogin() {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => AdminLoginScreen(),
+    ),
+  );
+}
+
   void _closeProfilePreview() {
     setState(() {
       _showProfile = false;
@@ -81,8 +90,9 @@ class _AppEntryState extends State<AppEntry> {
     }
 
     return LandingScreen(
-      onLogin: _openLogin,
-    );
+  onLogin: _openLogin,
+  onAdminLogin: _openAdminLogin,
+);
   }
 }
 

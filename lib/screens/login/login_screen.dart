@@ -10,14 +10,18 @@ class LoginScreen extends StatefulWidget {
   final VoidCallback? onSignedIn;
   final VoidCallback? onRegister;
   final VoidCallback? onPreview;
+  final bool showRegister;
+  final bool isAdmin;
 
   const LoginScreen({
-    super.key,
-    this.onSignIn,
-    this.onSignedIn,
-    this.onRegister,
-    this.onPreview,
-  });
+  super.key,
+  this.onSignIn,
+  this.onSignedIn,
+  this.onRegister,
+  this.onPreview,
+  this.showRegister = true,
+  this.isAdmin = false,
+});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -274,9 +278,11 @@ class _LoginScreenState extends State<LoginScreen> {
               fontSize: 14,
             ),
             decoration: _inputDecoration(
-              hint: 'nama@student.uns.ac.id',
-              icon: Icons.mail_outline_rounded,
-            ),
+            hint: widget.isAdmin
+                ? 'Masukkan email admin'
+                : 'nama@student.uns.ac.id',
+            icon: Icons.mail_outline_rounded,
+          ),
             validator: (value) {
               final email = value?.trim() ?? '';
 
@@ -483,25 +489,29 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Selamat datang kembali',
-                style: TextStyle(
-                  color: _primary,
-                  fontSize: 25,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.7,
-                  height: 1.2,
-                ),
+              Text(
+              widget.isAdmin
+                  ? 'Selamat datang Admin'
+                  : 'Selamat datang kembali',
+              style: const TextStyle(
+                color: _primary,
+                fontSize: 25,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.7,
+                height: 1.2,
               ),
+            ),
               const SizedBox(height: 9),
-              const Text(
-                'Masuk untuk melaporkan fasilitas kampus.',
-                style: TextStyle(
-                  color: _secondaryText,
-                  fontSize: 13,
-                  height: 1.5,
-                ),
+              Text(
+              widget.isAdmin
+                  ? 'Masuk untuk mengelola laporan fasilitas kampus.'
+                  : 'Masuk untuk melaporkan fasilitas kampus.',
+              style: const TextStyle(
+                color: _secondaryText,
+                fontSize: 13,
+                height: 1.5,
               ),
+            ),
               const SizedBox(height: 26),
               _buildEmailField(),
               const SizedBox(height: 19),
@@ -510,10 +520,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 _buildErrorMessage(),
               const SizedBox(height: 26),
               _buildLoginButton(),
+              if (widget.showRegister) ...[
               const SizedBox(height: 10),
               Center(
                 child: _buildRegisterLink(),
               ),
+            ],
             ],
           ),
         ),
